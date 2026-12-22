@@ -638,7 +638,7 @@ def waybar_output():
     st, paused = refresh_status()
     if not st:
         return {
-            "text": f"<span color='#c3d9ac'>{ICON_BOOK} </span> Quran",
+            "text": "Quran",
             "tooltip": (
                 "Quran Player\n"
                 "Left click: choose reciter/surah/radio\n"
@@ -650,7 +650,6 @@ def waybar_output():
     title_raw, subtitle_raw = current_display(st, paused)
     title = html.escape(title_raw)
     subtitle = html.escape(subtitle_raw)
-    icon = ICON_PAUSE if paused else ICON_BOOK
     state_word = "Paused" if paused else "Playing"
     is_surah = st.get("kind") == "surah"
     mode_line = f" · {MODE_LABELS[get_mode()]}" if is_surah else ""
@@ -664,7 +663,7 @@ def waybar_output():
         "SUPER+SHIFT+Q: new selection"
     )
     return {
-        "text": f"<span color='#c3d9ac'>{icon} </span> {title}",
+        "text": title,
         "tooltip": tooltip,
         "class": "paused" if paused else "playing",
         "alt": "paused" if paused else "playing",

@@ -4,9 +4,17 @@
 // Then add this block next to your other custom modules:
 
 "custom/quran": {
-    "format": "{}",
+    "format": "<span color='#c3d9ac'>{icon}</span> {text}",
+    "format-icons": {
+        "playing": "",
+        "paused": "",
+        "stopped": ""
+    },
     "return-type": "json",
-    "interval": 1,
+    "interval": 0.5,
+    "min-length": 32,
+    "max-length": 32,
+    "justify": "center",
     "exec": "~/.local/bin/quran.py waybar",
     "on-click": "~/.local/bin/quran.py click",
     "on-click-right": "~/.local/bin/quran.py menu",
