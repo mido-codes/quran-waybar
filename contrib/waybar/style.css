@@ -1,0 +1,21 @@
+/* Echidna / 2besita palette (adjust or remove to fit your theme) */
+#custom-quran {
+    background: #212020;
+    color: #f2f2f2;
+    padding: 0px 12px;
+    margin: 30px 5px 10px 5px;
+    font-size: 18px;
+    border: 0px solid #c3d9ac;
+}
+
+#custom-quran.playing {
+    color: #f2f2f2;
+}
+
+#custom-quran.paused {
+    color: #c3d9ac;
+}
+
+#custom-quran.stopped {
+    color: #f2f2f2;
+}

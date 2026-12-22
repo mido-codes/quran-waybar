@@ -1,0 +1,17 @@
+// Add "custom/quran" to "modules-right", e.g.:
+//   "modules-right": ["custom/quran", "tray", "pulseaudio"],
+//
+// Then add this block next to your other custom modules:
+
+"custom/quran": {
+    "format": "{}",
+    "return-type": "json",
+    "interval": 1,
+    "exec": "~/.local/bin/quran.py waybar",
+    "on-click": "~/.local/bin/quran.py click",
+    "on-click-right": "~/.local/bin/quran.py menu",
+    "on-click-middle": "~/.local/bin/quran.py next",
+    "on-scroll-up": "~/.local/bin/quran.py vol up",
+    "on-scroll-down": "~/.local/bin/quran.py vol down",
+    "tooltip": true
+},
