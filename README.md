@@ -15,7 +15,7 @@ No local music library needed: audio is streamed from [mp3quran.net](https://mp3
 - **Fuzzel overlay picker** with fuzzy search for reciter, surah and radio
 - **mpv background playback** controlled over its IPC socket (pause/resume, stop, volume)
 - **Playlist / auto-next**: after choosing a surah, the remaining surahs of that reciter are queued in mpv and play automatically
-- **Playback modes**: Auto-Weiter (stops after the last queued surah), Sure wiederholen, Playlist wiederholen
+- **Playback modes**: Auto-next (stops after the last queued surah), Repeat surah, Repeat playlist
 - **Full controls**: next/previous surah, seek ±15 s, restart surah, next/previous radio station
 - **Control menu** in Fuzzel, no terminal needed
 - **Optional Waybar pill** showing the current recitation:
@@ -76,9 +76,9 @@ live streams. Type to filter, arrows to move, `Enter` to select, `Esc` to cancel
 After picking a surah, all following surahs of that reciter are queued and play
 automatically when the current one finishes. The loop mode cycles between:
 
-1. **Auto-Weiter** — play through the queue and stop at the end
-2. **Sure wiederholen** — repeat the current surah
-3. **Playlist wiederholen** — repeat the whole queue from the selected surah
+1. **Auto-next** — play through the queue and stop at the end
+2. **Repeat surah** — repeat the current surah
+3. **Repeat playlist** — repeat the whole queue from the selected surah
 
 For radios, `next`/`prev` zap to the next/previous station; seeking does not
 apply to live streams.

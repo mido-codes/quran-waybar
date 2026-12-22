@@ -49,9 +49,9 @@ ICON_PAUSE = ""
 
 MODE_ORDER = ["auto", "one", "all"]
 MODE_LABELS = {
-    "auto": "Auto-Weiter",
-    "one": "Sure wiederholen",
-    "all": "Playlist wiederholen",
+    "auto": "Auto-next",
+    "one": "Repeat surah",
+    "all": "Repeat playlist",
 }
 
 
@@ -116,7 +116,7 @@ def notify_volume(vol):
             [
                 "notify-send", "-a", "volume", "-i", "audio-volume-high",
                 "-h", "string:x-canonical-private-synchronous:volume",
-                "-t", "1500", "Quran Lautstärke", f"{vol}%",
+                "-t", "1500", "Quran Volume", f"{vol}%",
             ],
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
@@ -264,7 +264,7 @@ def play_url(url, title, subtitle, kind="surah", meta=None):
             start_new_session=True,
         )
     except Exception as e:
-        notify("Quran", f"mpv konnte nicht gestartet werden:\n{e}", "dialog-error")
+        notify("Quran", f"Could not start mpv:\n{e}", "dialog-error")
         return False
     PIDFILE.write_text(str(proc.pid))
     save_json(
@@ -288,7 +288,7 @@ def play_url(url, title, subtitle, kind="surah", meta=None):
             break
     if proc.poll() is not None:
         clear_state()
-        notify("Quran", f"Wiedergabe fehlgeschlagen:\n{subtitle}", "dialog-error")
+        notify("Quran", f"Playback failed:\n{subtitle}", "dialog-error")
         return False
     notify("Quran", f"{title}\n{subtitle}", "audio-x-generic", 4000)
     return True
@@ -407,7 +407,7 @@ def pick():
         entries = build_entries()
         surahs = get_surahs()
     except Exception as e:
-        notify("Quran", f"Daten konnten nicht geladen werden:\n{e}", "dialog-error")
+        notify("Quran", f"Could not load data:\n{e}", "dialog-error")
         return
     labels = [e["label"] for e in entries]
     choice = fuzzel_choose(labels, "Quran: ")
@@ -430,7 +430,7 @@ def pick():
         available = []
     available = sorted(n for n in available if n in surahs)
     if not available:
-        notify("Quran", "Keine Suren für diesen Reciter gefunden.", "dialog-error")
+        notify("Quran", "No surahs found for this reciter.", "dialog-error")
         return
 
     surah_labels = [
@@ -585,7 +585,7 @@ def cycle_mode():
     new = MODE_ORDER[(MODE_ORDER.index(mode) + 1) % len(MODE_ORDER)]
     set_mode(new)
     apply_loop_mode()
-    notify("Quran", f"Wiedergabemodus:\n{MODE_LABELS[new]}", "audio-x-generic", 2500)
+    notify("Quran", f"Playback mode:\n{MODE_LABELS[new]}", "audio-x-generic", 2500)
 
 
 def control_menu():
@@ -595,18 +595,18 @@ def control_menu():
         return
 
     options = []
-    options.append(("toggle", "Weiter abspielen" if paused else "Pause"))
+    options.append(("toggle", "Resume" if paused else "Pause"))
     if st.get("kind") == "radio":
-        options.append(("next", "Nächster Sender"))
-        options.append(("prev", "Vorheriger Sender"))
+        options.append(("next", "Next station"))
+        options.append(("prev", "Previous station"))
     else:
-        options.append(("next", "Nächste Sure"))
-        options.append(("prev", "Vorherige Sure"))
-        options.append(("restart", "Sure von vorne"))
-        options.append(("back15", "15 Sekunden zurück"))
-        options.append(("fwd15", "15 Sekunden vorspulen"))
-        options.append(("mode", f"Modus: {MODE_LABELS[get_mode()]} (wechseln)"))
-    options.append(("pick", "Neue Auswahl"))
+        options.append(("next", "Next surah"))
+        options.append(("prev", "Previous surah"))
+        options.append(("restart", "Restart surah"))
+        options.append(("back15", "Back 15 seconds"))
+        options.append(("fwd15", "Forward 15 seconds"))
+        options.append(("mode", f"Mode: {MODE_LABELS[get_mode()]} (cycle)"))
+    options.append(("pick", "New selection"))
     options.append(("stop", "Stop"))
 
     labels = [label for _, label in options]
@@ -640,9 +640,9 @@ def waybar_output():
         return {
             "text": f"<span color='#c3d9ac'>{ICON_BOOK} </span> Quran",
             "tooltip": (
-                "Quran-Player\n"
-                "Linksklick: Reciter/Sure/Radio wählen\n"
-                "Rechtsklick: Steuerungsmenü"
+                "Quran Player\n"
+                "Left click: choose reciter/surah/radio\n"
+                "Right click: control menu"
             ),
             "class": "stopped",
             "alt": "stopped",
@@ -651,17 +651,17 @@ def waybar_output():
     title = html.escape(title_raw)
     subtitle = html.escape(subtitle_raw)
     icon = ICON_PAUSE if paused else ICON_BOOK
-    state_word = "Pausiert" if paused else "Läuft"
+    state_word = "Paused" if paused else "Playing"
     is_surah = st.get("kind") == "surah"
     mode_line = f" · {MODE_LABELS[get_mode()]}" if is_surah else ""
-    next_word = "nächste Sure" if is_surah else "nächster Sender"
+    next_word = "next surah" if is_surah else "next station"
     tooltip = (
         f"{title}\n{subtitle}\n{state_word}{mode_line}\n\n"
-        "Linksklick: Play/Pause\n"
-        "Rechtsklick: Steuerungsmenü (Next, Prev, ±15s, Loop, Stop)\n"
-        f"Mittlere Maustaste: {next_word}\n"
-        "Scrollen: Lautstärke\n"
-        "SUPER+SHIFT+Q: neue Auswahl"
+        "Left click: Play/Pause\n"
+        "Right click: control menu (next, prev, ±15s, loop, stop)\n"
+        f"Middle click: {next_word}\n"
+        "Scroll: volume\n"
+        "SUPER+SHIFT+Q: new selection"
     )
     return {
         "text": f"<span color='#c3d9ac'>{icon} </span> {title}",
