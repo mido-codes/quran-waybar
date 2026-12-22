@@ -125,16 +125,16 @@ def notify_volume(vol):
         pass
 
 
-def fuzzel_choose(lines, prompt, width=90):
-    if not lines:
+def fuzzel_choose(items, prompt, width=90, height=15):
+    if not items:
         return None
     try:
         p = subprocess.run(
             [
                 "fuzzel", "--dmenu", "--prompt", prompt,
-                "--width", str(width), "--lines", "15",
+                "--width", str(width), "--lines", str(height),
             ],
-            input="\n".join(lines).encode(),
+            input="\n".join(items).encode(),
             stdout=subprocess.PIPE,
             stderr=subprocess.DEVNULL,
         )
@@ -610,7 +610,7 @@ def control_menu():
     options.append(("stop", "Stop"))
 
     labels = [label for _, label in options]
-    choice = fuzzel_choose(labels, "Quran: ")
+    choice = fuzzel_choose(labels, "Quran: ", width=40, height=len(labels))
     if not choice:
         return
     action = next((key for key, label in options if label == choice), None)
