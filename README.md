@@ -23,7 +23,7 @@ No local music library needed: audio is streamed from [mp3quran.net](https://mp3
   - right click — control menu (next/prev, ±15 s, mode, stop, new selection)
   - middle click — next surah / next radio station
   - scroll — volume ±5 %
-- **Dunst / notify-send** notifications on start and volume changes
+- **Dunst / notify-send** notifications on start, mode changes and volume changes — text-only, without custom notification icons
 - **Pure Python standard library** — no pip packages
 - API responses cached for 7 days in `${XDG_CACHE_HOME:-~/.cache}/quran`
 
@@ -48,9 +48,10 @@ cd quran-waybar
 ./install.sh
 ```
 
-The installer copies `quran.py` to `~/.local/bin/quran.py` and installs the
+The installer copies `quran.py` to `~/.local/bin/quran.py`, installs the
+crescent app icon to `~/.local/share/icons/quran-waybar.png`, and installs the
 desktop entry `~/.local/share/applications/quran-player.desktop` (so **Quran**
-also appears in fuzzel/rofi). No root is required.
+also appears in fuzzel/rofi with the icon). No root is required.
 
 ## Usage
 
@@ -105,9 +106,10 @@ Any other compositor works too — bind a key to `quran.py pick`.
 4. Reload: `pkill -USR2 -x waybar`.
 
 The pill shows `Quran` when idle, `Surah — Reciter` while playing, and a pause
-icon while paused. Tooltips show the surah translation, active playback mode and
-controls. Right-click opens the Fuzzel control menu (play/pause, next/previous
-surah, restart, ±15 s, playback mode, new selection, stop).
+icon while paused (icons are mapped via `format-icons` in the module config).
+Tooltips show the surah translation, active playback mode and controls.
+Right-click opens the Fuzzel control menu (play/pause, next/previous surah,
+restart, ±15 s, playback mode, new selection, stop).
 
 The CSS uses the echidna palette (`#212020`, `#252525`, `#f2f2f2`, `#c3d9ac`);
 change it in `style.css` to match your own theme.
@@ -127,6 +129,8 @@ change it in `style.css` to match your own theme.
 - Audio only — no Quran text is displayed; an internet connection is required.
 - Tested with Waybar 0.16, fuzzel 1.15, mpv 0.42 on MangoWM; other Wayland
   compositors with layer-shell Waybar should work as well.
+- Notifications are intentionally icon-less so Dunst doesn't show the default
+  green music-note icon.
 - Not affiliated with mp3quran.net or alquran.cloud. All recitations belong to
   their respective reciters/publishers.
 
