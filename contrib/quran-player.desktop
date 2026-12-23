@@ -4,6 +4,6 @@ Name=Quran
 GenericName=Quran Player
 Comment=Quran recitations and radio
 Exec=@EXEC@ pick
-Icon=audio-x-generic
+Icon=@ICON@
 Terminal=false
 Categories=AudioVideo;Audio;Player;

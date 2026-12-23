@@ -30,8 +30,13 @@ mkdir -p "$BIN_DIR" "$APPS_DIR"
 install -m755 "$SCRIPT_DIR/quran.py" "$TARGET"
 say "installed $TARGET"
 
-sed "s|@EXEC@|$TARGET|g" "$SCRIPT_DIR/contrib/quran-player.desktop" \
-    > "$APPS_DIR/quran-player.desktop"
+ICON_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/icons"
+mkdir -p "$ICON_DIR"
+install -m644 "$SCRIPT_DIR/assets/icon.png" "$ICON_DIR/quran-waybar.png"
+say "installed $ICON_DIR/quran-waybar.png"
+
+sed -e "s|@EXEC@|$TARGET|g" -e "s|@ICON@|$ICON_DIR/quran-waybar.png|g" \
+    "$SCRIPT_DIR/contrib/quran-player.desktop" > "$APPS_DIR/quran-player.desktop"
 say "installed $APPS_DIR/quran-player.desktop"
 
 cat <<EOF

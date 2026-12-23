@@ -47,6 +47,14 @@ UA = (
 ICON_BOOK = ""
 ICON_PAUSE = ""
 
+ICON_FALLBACK = "audio-x-generic"
+
+
+def quran_icon():
+    data_home = Path(os.environ.get("XDG_DATA_HOME") or (HOME / ".local/share"))
+    icon = data_home / "icons" / "quran-waybar.png"
+    return str(icon) if icon.exists() else ICON_FALLBACK
+
 MODE_ORDER = ["auto", "one", "all"]
 MODE_LABELS = {
     "auto": "Auto-next",
@@ -99,13 +107,13 @@ def get_surahs():
     return {int(s["number"]): s for s in items}
 
 
-def notify(title: str, body: str, icon: str = "audio-x-generic", timeout: int = 4000):
+def notify(title: str, body: str, icon: str | None = None, timeout: int = 4000):
     try:
-        subprocess.run(
-            ["notify-send", "-a", "quran", "-i", icon, "-t", str(timeout), title, body],
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-        )
+        cmd = ["notify-send", "-a", "quran", "-t", str(timeout)]
+        if icon:
+            cmd += ["-i", icon]
+        cmd += [title, body]
+        subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     except Exception:
         pass
 
@@ -290,7 +298,7 @@ def play_url(url, title, subtitle, kind="surah", meta=None):
         clear_state()
         notify("Quran", f"Playback failed:\n{subtitle}", "dialog-error")
         return False
-    notify("Quran", f"{title}\n{subtitle}", "audio-x-generic", 4000)
+    notify("Quran", f"{title}\n{subtitle}", None, 4000)
     return True
 
 
@@ -585,7 +593,7 @@ def cycle_mode():
     new = MODE_ORDER[(MODE_ORDER.index(mode) + 1) % len(MODE_ORDER)]
     set_mode(new)
     apply_loop_mode()
-    notify("Quran", f"Playback mode:\n{MODE_LABELS[new]}", "audio-x-generic", 2500)
+    notify("Quran", f"Playback mode:\n{MODE_LABELS[new]}", None, 2500)
 
 
 def control_menu():
