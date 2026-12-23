@@ -11,7 +11,8 @@
         "stopped": ""
     },
     "return-type": "json",
-    "interval": 0.5,
+    "interval": 0.25,
+    "exec-on-event": true,
     "exec": "~/.local/bin/quran.py waybar",
     "on-click": "~/.local/bin/quran.py click",
     "on-click-right": "~/.local/bin/quran.py menu",
