@@ -272,7 +272,7 @@ def play_url(url, title, subtitle, kind="surah", meta=None):
             start_new_session=True,
         )
     except Exception as e:
-        notify("Quran", f"Could not start mpv:\n{e}", "dialog-error")
+        notify("Quran", f"Could not start mpv:\n{e}", None)
         return False
     PIDFILE.write_text(str(proc.pid))
     save_json(
@@ -296,7 +296,7 @@ def play_url(url, title, subtitle, kind="surah", meta=None):
             break
     if proc.poll() is not None:
         clear_state()
-        notify("Quran", f"Playback failed:\n{subtitle}", "dialog-error")
+        notify("Quran", f"Playback failed:\n{subtitle}", None)
         return False
     notify("Quran", f"{title}\n{subtitle}", None, 4000)
     return True
@@ -415,7 +415,7 @@ def pick():
         entries = build_entries()
         surahs = get_surahs()
     except Exception as e:
-        notify("Quran", f"Could not load data:\n{e}", "dialog-error")
+        notify("Quran", f"Could not load data:\n{e}", None)
         return
     labels = [e["label"] for e in entries]
     choice = fuzzel_choose(labels, "Quran: ")
@@ -438,7 +438,7 @@ def pick():
         available = []
     available = sorted(n for n in available if n in surahs)
     if not available:
-        notify("Quran", "No surahs found for this reciter.", "dialog-error")
+        notify("Quran", "No surahs found for this reciter.", None)
         return
 
     surah_labels = [
